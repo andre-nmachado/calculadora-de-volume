@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de Área e Volume</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #dfe9f3;
+    }
+
+    .caixa {
+      background-color: white;
+      width: 350px;
+      margin: 50px auto;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #2c3e50;
+      font-size: 24px;
+    }
+
+    input {
+      width: 90%;
+      padding: 8px;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 30px;
+      font-size: 16px;
+      background-color: #3498db;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="caixa">
+    <h1>Calculadora de Área e Volume</h1>
+
+    <p>Comprimento (m):</p>
+    <input type="number" id="comprimento">
+
+    <p>Largura (m):</p>
+    <input type="number" id="largura">
+
+    <p>Altura ou espessura (m) - opcional:</p>
+    <input type="number" id="altura">
+
+    <br>
+    <button onclick="calcular()">Calcular</button>
+
+    <h2 id="resultado"></h2>
+  </div>
+
+  <script>
+    // Deixa o número no formato brasileiro com 2 casas (ex: 12,50)
+    function formatar(numero) {
+      return numero.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    // Mostra uma mensagem de erro em vermelho
+    function mostrarErro(mensagem) {
+      const resultado = document.getElementById("resultado");
+      resultado.style.color = "red";
+      resultado.innerText = mensagem;
+    }
+
+    function calcular() {
+      // pega o texto dos campos (antes de virar número)
+      const textoComprimento = document.getElementById("comprimento").value;
+      const textoLargura = document.getElementById("largura").value;
+      const textoAltura = document.getElementById("altura").value;
+
+      const comprimento = Number(textoComprimento);
+      const largura = Number(textoLargura);
+      const altura = Number(textoAltura);
+
+      // comprimento é obrigatório e maior que zero
+      if (textoComprimento === "" || comprimento <= 0) {
+        mostrarErro("Erro: o comprimento deve ser maior que zero.");
+        return;
+      }
+
+      // largura é obrigatória e maior que zero
+      if (textoLargura === "" || largura <= 0) {
+        mostrarErro("Erro: a largura deve ser maior que zero.");
+        return;
+      }
+
+      // altura é opcional, mas se for preenchida tem que ser maior que zero
+      if (textoAltura !== "" && altura <= 0) {
+        mostrarErro("Erro: a altura deve ser maior que zero.");
+        return;
+      }
+
+      const area = comprimento * largura;
+      let texto = "Área: " + formatar(area) + " m²";
+
+      // só calcula o volume se a altura foi preenchida
+      if (textoAltura !== "") {
+        const volume = comprimento * largura * altura;
+        texto = texto + " · Volume: " + formatar(volume) + " m³";
+      }
+
+      const resultado = document.getElementById("resultado");
+      resultado.style.color = "green";
+      resultado.innerText = texto;
+    }
+  </script>
+</body>
+
+</html>
